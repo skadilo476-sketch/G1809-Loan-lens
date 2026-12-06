@@ -1,0 +1,30 @@
+{
+  "stage": 1,
+  "purpose": "predict HISTORICAL loan approval decision",
+  "model": "Random Forest",
+  "threshold": 0.66,
+  "feature_columns": [
+    "no_of_dependents",
+    "education",
+    "self_employed",
+    "income_annum",
+    "loan_amount",
+    "loan_term",
+    "cibil_score",
+    "total_assets",
+    "loan_to_income",
+    "loan_to_assets"
+  ],
+  "money_factor": 1,
+  "loan_term_unit": "months",
+  "costs": {
+    "false_approval": 5.0,
+    "false_rejection": 1.0
+  },
+  "test_metrics": {
+    "accuracy": 0.9983,
+    "roc_auc": 1.0,
+    "false_approvals": 1,
+    "false_rejections": 0
+  }
+}

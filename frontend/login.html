@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanLens | Manager Login</title>
+  <link rel="stylesheet" href="approval.css">
+  <link rel="stylesheet" href="flow.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">L</div>
+      <span>Loan<span class="logo-accent">Lens</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="risk.html">Risk Assessment</a>
+      <a href="applicant.html">Loan Approval</a>
+      <a href="manager.html" class="active">Manager</a>
+    </div>
+
+    <a href="applicant.html" class="nav-button">New Application</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+  <div class="login-wrap">
+
+    <section class="page-intro">
+      <div class="intro-badge">
+        <span class="badge-dot"></span>
+        BANK MANAGER ACCESS
+      </div>
+
+      <h1>Manager <span>login</span></h1>
+
+      <p>
+        This area is for authorized bank managers. Sign in to review
+        applications and manage active loans.
+      </p>
+    </section>
+
+    <form class="application-card login-card" id="loginForm" novalidate>
+
+      <div class="note-card" style="margin-bottom:18px">
+        <strong>Demo login</strong>
+        <p>Username: <b>manager</b> &nbsp;·&nbsp; Password: <b>1234</b></p>
+      </div>
+
+      <div class="form-grid single">
+        <label>
+          Username
+          <input type="text" name="username" autocomplete="username" maxlength="50" required>
+        </label>
+
+        <label>
+          Password
+          <input type="password" name="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+      </div>
+
+      <label class="show-pass">
+        <input type="checkbox" id="showPass"> Show password
+      </label>
+
+      <p class="form-error" id="loginError" hidden></p>
+
+      <button class="submit-button" type="submit" id="loginBtn">
+        Sign in <span>→</span>
+      </button>
+
+      <p class="form-disclaimer">
+        Your session ends after 30 minutes or when you close this tab.
+        Five wrong passwords in a row lock the account for a few minutes.
+      </p>
+
+    </form>
+
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

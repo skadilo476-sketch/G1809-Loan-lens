@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanLens | Start Application</title>
+  <link rel="stylesheet" href="approval.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">L</div>
+      <span>Loan<span class="logo-accent">Lens</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="risk.html">Risk Assessment</a>
+      <a href="applicant.html" class="active">Loan Approval</a>
+      <a href="manager.html">Manager</a>
+    </div>
+
+    <a href="#application" class="nav-button">New Assessment</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+
+  <section class="page-intro">
+    <div class="intro-badge">
+      <span class="badge-dot"></span>
+      APPLICANT VERIFICATION
+    </div>
+
+    <h1>Start your <span>application</span></h1>
+
+    <p>
+      Enter your personal details and bank account number first. We check
+      whether you already have a loan before opening the full application.
+    </p>
+  </section>
+
+  <section class="approval-layout" id="application">
+
+    <form class="application-card" id="applicantForm" novalidate>
+
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">STEP 1 OF 2</span>
+          <h2>Personal details</h2>
+          <p>These details will be carried over to the loan application.</p>
+        </div>
+        <div class="heading-icon">◉</div>
+      </div>
+
+      <div class="form-section">
+        <h3><span class="section-number">01</span> Identity</h3>
+        <div class="form-grid">
+
+          <label>
+            Full name
+            <input type="text" name="name" placeholder="e.g. Ravi Kumar" maxlength="120" required>
+          </label>
+
+          <label>
+            Bank account number
+            <input type="text" name="bank_account" inputmode="numeric" placeholder="e.g. 101"
+              pattern="\d{3,18}" maxlength="18" required>
+          </label>
+
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><span class="section-number">02</span> Personal profile</h3>
+        <div class="form-grid">
+
+          <label>
+            Applicant age
+            <input type="number" name="age" placeholder="e.g. 29" min="21" max="65" required>
+          </label>
+
+          <label>
+            Education
+            <select name="education" required>
+              <option value="">Select education</option>
+              <option value="High School">High School</option>
+              <option value="Bachelor's">Bachelor's</option>
+              <option value="Master's">Master's</option>
+              <option value="PhD">PhD</option>
+            </select>
+          </label>
+
+          <label>
+            Employment type
+            <select name="employment_type" required>
+              <option value="">Select employment type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Self-employed">Self-employed</option>
+              <option value="Unemployed">Unemployed</option>
+            </select>
+          </label>
+
+          <label>
+            Marital status
+            <select name="marital_status" required>
+              <option value="">Select marital status</option>
+              <option value="Single">Single</option>
+              <option value="Married">Married</option>
+              <option value="Divorced">Divorced</option>
+            </select>
+          </label>
+
+          <label>
+            Number of dependents
+            <input type="number" name="dependents" placeholder="e.g. 2" min="0" max="5" step="1" required>
+          </label>
+
+        </div>
+      </div>
+
+      <p class="form-error" id="formError" hidden></p>
+
+      <button class="submit-button" type="submit" id="continueBtn">
+        Continue <span>→</span>
+      </button>
+
+      <p class="form-disclaimer">
+        Your bank account number is used only to identify you and to check for an existing loan.
+      </p>
+
+    </form>
+
+    <aside class="info-column">
+
+      <div class="image-placeholder">
+        <div class="placeholder-art">
+          <div class="placeholder-window"></div>
+          <div class="placeholder-person">
+            <div class="person-head"></div>
+            <div class="person-body"></div>
+          </div>
+          <div class="placeholder-desk"></div>
+        </div>
+        <div class="placeholder-label">
+          <img src="loan_image.webp" alt="Loan assessment illustration">
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">✦</div>
+        <h3>One active loan at a time</h3>
+        <p>
+          Each bank account can hold one active loan. If you already have one,
+          you will be asked to clear it before applying again.
+        </p>
+        <div class="info-divider"></div>
+        <div class="info-mini">
+          <span class="mini-dot"></span>
+          <span>Quick check, then the full application</span>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <strong>Note</strong>
+        <p>
+          The repayment step is a demo. No real payment is made.
+        </p>
+      </div>
+
+    </aside>
+
+  </section>
+</main>
+
+<!-- Repayment popup -->
+<div class="modal-overlay" id="repayOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="repayTitle">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">EXISTING LOAN FOUND</span>
+        <h2 id="repayTitle">Clear your pending loan</h2>
+      </div>
+      <button type="button" class="close-btn" id="closeRepay" aria-label="Close">×</button>
+    </div>
+
+    <form id="repayForm">
+      <div class="modal-body">
+        <p class="modal-text" id="repayText"></p>
+
+        <div class="pending-box">
+          <span>PENDING LOAN AMOUNT</span>
+          <strong id="pendingAmount">₹0</strong>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Mode of payment
+            <select name="mode" required>
+              <option value="">Select mode</option>
+              <option value="UPI">UPI</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Cash at Branch">Cash at Branch</option>
+            </select>
+          </label>
+
+          <label>
+            Amount to repay (₹)
+            <input type="number" name="amount" min="1" step="any" placeholder="Enter the pending amount" required>
+          </label>
+        </div>
+
+        <p class="form-error" id="repayError" hidden></p>
+        <p class="modal-hint">Demo payment: no real transaction takes place. The amount must match the pending loan.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelRepay">Cancel</button>
+        <button type="submit" class="btn-primary" id="payBtn">Pay &amp; continue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">L</div>
+      <span>Loan<span class="logo-accent">Lens</span></span>
+    </a>
+    <p>Intelligent lending assessment platform</p>
+    <span class="copyright">© 2026 LoanLens. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="applicant.js"></script>
+</body>
+</html>

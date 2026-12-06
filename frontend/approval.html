@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanLens | Loan Approval</title>
+  <link rel="stylesheet" href="approval.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">L</div>
+      <span>Loan<span class="logo-accent">Lens</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="risk.html">Risk Assessment</a>
+      <a href="applicant.html" class="active">Loan Approval</a>
+      <a href="manager.html">Manager</a>
+    </div>
+
+    <a href="#application" class="nav-button">New Assessment</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+
+  <section class="page-intro">
+    <div class="intro-badge">
+      <span class="badge-dot"></span>
+      LOAN ELIGIBILITY MODULE
+    </div>
+
+    <h1>Loan Approval <span>&amp; Eligibility</span></h1>
+
+    <p>
+      Submit applicant information to evaluate loan eligibility
+      and repayment default risk using machine learning.
+    </p>
+  </section>
+
+  <section class="approval-layout" id="application">
+
+    <form class="application-card" id="loanForm">
+
+  <div class="card-heading">
+    <div>
+      <span class="eyebrow">STEP 2 OF 2</span>
+      <h2>Applicant information</h2>
+      <p>Complete all sections to generate both assessments.</p>
+    </div>
+    <div class="heading-icon">▤</div>
+  </div>
+
+  <!-- 01 PERSONAL (prefilled from step 1) -->
+  <div class="form-section">
+    <h3><span class="section-number">01</span> Personal profile</h3>
+    <div class="form-grid">
+
+      <label class="readonly">
+        Full name
+        <input type="text" name="name" readonly required>
+      </label>
+
+      <label class="readonly">
+        Bank account number
+        <input type="text" name="bank_account" readonly required>
+      </label>
+
+      <label>
+        Applicant age
+        <input type="number" name="age" placeholder="e.g. 29" min="21" max="65" required>
+      </label>
+
+      <label>
+        Education
+        <select name="education" required>
+          <option value="">Select education</option>
+          <option value="High School">High School</option>
+          <option value="Bachelor's">Bachelor's</option>
+          <option value="Master's">Master's</option>
+          <option value="PhD">PhD</option>
+        </select>
+      </label>
+
+      <label>
+        Employment type
+        <select name="employment_type" required>
+          <option value="">Select employment type</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Self-employed">Self-employed</option>
+          <option value="Unemployed">Unemployed</option>
+        </select>
+      </label>
+
+      <label>
+        Marital status
+        <select name="marital_status" required>
+          <option value="">Select marital status</option>
+          <option value="Single">Single</option>
+          <option value="Married">Married</option>
+          <option value="Divorced">Divorced</option>
+        </select>
+      </label>
+
+      <label>
+        Number of dependents
+        <input type="number" name="dependents" placeholder="e.g. 2" min="0" max="5" step="1" required>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- 02 FINANCIAL -->
+  <div class="form-section">
+    <h3><span class="section-number">02</span> Financial information</h3>
+    <div class="form-grid">
+
+      <label>
+        Annual income (₹, 1,00,000 – 20,00,000)
+        <input type="number" name="income" placeholder="e.g. 600000" min="100000" max="2000000" step="any" required>
+      </label>
+
+      <label>
+        CIBIL score
+        <input type="number" name="cibil_score" placeholder="e.g. 720" min="300" max="900" required>
+      </label>
+
+      <label>
+        Months employed
+        <input type="number" name="months_employed" placeholder="e.g. 48" min="0" max="480" step="1" required>
+      </label>
+
+      <label>
+        Number of credit lines
+        <input type="number" name="num_credit_lines" placeholder="e.g. 3" min="1" max="8" step="1" required>
+      </label>
+
+      <label class="readonly">
+        Interest rate (% per year)
+        <input type="number" name="interest_rate" value="18" step="any" readonly required>
+      </label>
+
+      <label>
+        Debt-to-income ratio
+        <input type="number" name="dti_ratio" placeholder="e.g. 0.35" min="0" max="0.75" step="any" required>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- 03 LOAN (entered ONCE) -->
+  <div class="form-section">
+    <h3><span class="section-number">03</span> Loan details</h3>
+    <div class="form-grid">
+
+      <label>
+        Requested loan amount (₹, 30,000 – 10,00,000)
+        <input type="number" name="loan_amount" placeholder="e.g. 500000"
+          min="30000" max="1000000" step="any" required>
+      </label>
+
+      <label>
+        Loan term (months)
+        <input type="number" name="loan_term" placeholder="e.g. 36"
+          min="12" max="60" step="1" required>
+      </label>
+
+      <label>
+        Loan purpose
+        <select name="loan_purpose" required>
+          <option value="">Select loan purpose</option>
+          <option value="Home">Home</option>
+          <option value="Auto">Auto</option>
+          <option value="Education">Education</option>
+          <option value="Business">Business</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- 04 ASSETS (approval model) -->
+  <div class="form-section">
+    <h3><span class="section-number">04</span> Asset information</h3>
+    <div class="form-grid">
+
+      <label>
+        Residential assets value (₹)
+        <input type="number" name="residential_assets_value" placeholder="e.g. 5000000" min="0" step="any" required>
+      </label>
+
+      <label>
+        Commercial assets value (₹)
+        <input type="number" name="commercial_assets_value" placeholder="e.g. 2000000" min="0" step="any" required>
+      </label>
+
+      <label>
+        Luxury assets value (₹)
+        <input type="number" name="luxury_assets_value" placeholder="e.g. 1000000" min="0" step="any" required>
+      </label>
+
+      <label>
+        Bank asset value (₹)
+        <input type="number" name="bank_asset_value" placeholder="e.g. 1500000" min="0" step="any" required>
+      </label>
+
+    </div>
+  </div>
+
+  <!-- 05 EXTRA (risk model) -->
+  <div class="form-section">
+    <h3><span class="section-number">05</span> Additional information</h3>
+    <div class="form-grid">
+
+      <label>
+        Has mortgage?
+        <select name="has_mortgage" required>
+          <option value="">Select option</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+
+      <label>
+        Has co-signer?
+        <select name="has_cosigner" required>
+          <option value="">Select option</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+
+    </div>
+  </div>
+
+  <button class="submit-button" type="submit" id="submitBtn">
+    Evaluate Application <span>→</span>
+  </button>
+
+  <p class="form-disclaimer">
+    Both machine learning models will evaluate the submitted
+    information. Predictions are intended for decision support only.
+  </p>
+
+</form>
+
+    <!-- RIGHT INFORMATION COLUMN -->
+
+    <aside class="info-column">
+
+      <div class="image-placeholder">
+
+        <div class="placeholder-art">
+          <div class="placeholder-window"></div>
+
+          <div class="placeholder-person">
+            <div class="person-head"></div>
+            <div class="person-body"></div>
+          </div>
+
+          <div class="placeholder-desk"></div>
+        </div>
+
+        <div class="placeholder-label">
+          <img src="loan_image.webp" alt="Loan assessment illustration">
+        </div>
+
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">✦</div>
+
+        <h3>Dual model assessment</h3>
+
+        <p>
+          Your application is evaluated using two machine learning
+          models to assess loan eligibility and potential repayment
+          default risk.
+        </p>
+
+        <div class="info-divider"></div>
+
+        <div class="info-mini">
+          <span class="mini-dot"></span>
+          <span>Loan approval and risk prediction</span>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <strong>Note</strong>
+        <p>
+          Predictions are intended to support evaluation.
+          They are not a substitute for a bank's final approval process.
+        </p>
+      </div>
+
+    </aside>
+
+  </section>
+
+  <!-- RESULT SECTION -->
+
+  <section class="result-section" id="resultPanel" hidden>
+
+    <div class="result-card">
+
+      <div class="result-header">
+        <span class="eyebrow">ASSESSMENT RESULT</span>
+
+        <button type="button" id="closeResult"
+          aria-label="Close result">×</button>
+      </div>
+
+      <h2 id="resultTitle">Assessment Result</h2>
+
+      <p id="resultMessage">
+        Your loan assessment results will appear here.
+      </p>
+
+      <div class="result-grid" id="resultDetails"></div>
+
+      <p class="result-foot" id="resultFoot"></p>
+
+      <button class="secondary-action" type="button" id="resetForm">
+        Evaluate another applicant
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+
+    <a href="index.html" class="logo">
+      <div class="logo-icon">L</div>
+      <span>Loan<span class="logo-accent">Lens</span></span>
+    </a>
+
+    <p>Intelligent lending assessment platform</p>
+
+    <span class="copyright">
+      © 2026 LoanLens. All rights reserved.
+    </span>
+
+  </div>
+</footer>
+
+<script src="approval.js"></script>
+
+</body>
+</html>

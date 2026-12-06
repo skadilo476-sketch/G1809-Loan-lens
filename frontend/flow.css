@@ -1,0 +1,55 @@
+/* flow.css — extra styles for applicant.html and approval.html
+   (load AFTER approval.css) */
+
+.form-error{margin-top:14px;font-size:12px;line-height:1.5;color:#c03d46;background:#fff3f3;border:1px solid #f4c9cc;border-radius:8px;padding:10px 12px}
+.form-error[hidden]{display:none}
+.form-grid label.readonly input{background:#faf9fc;color:#8b8597;cursor:not-allowed}
+.submit-button:disabled{opacity:.65;cursor:wait;transform:none}
+
+/* ---------- Popup ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(25,16,39,.42);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay[hidden]{display:none}
+.modal{background:#fff;border-radius:16px;width:min(520px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(20,8,40,.25)}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 26px 18px;border-bottom:1px solid var(--border)}
+.modal-header h2{font-size:20px;letter-spacing:-.4px;margin-top:8px}
+.close-btn{border:0;background:#f4f1f8;border-radius:10px;width:36px;height:36px;font-size:24px;cursor:pointer;color:#635a70;flex:none}
+.modal-body{padding:20px 26px 6px}
+.modal-text{font-size:13px;line-height:1.65;color:var(--muted)}
+.pending-box{margin:16px 0 18px;background:#faf7ff;border:1px solid #e9defa;border-radius:11px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pending-box span{font-size:10px;font-weight:700;letter-spacing:.8px;color:#93899e}
+.pending-box strong{font-size:24px;letter-spacing:-.5px;color:var(--purple)}
+.modal-hint{font-size:11px;color:#9b95a4;line-height:1.5;margin-top:12px}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:16px 26px 22px}
+.btn-primary,.btn-secondary{font:600 12px Inter,sans-serif;border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--border)}
+.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-primary:disabled{opacity:.65;cursor:wait}
+.btn-secondary{background:#fff;color:#5f586b}
+.btn-secondary:hover{background:#faf7ff;border-color:#cbb0f4}
+.close-btn:focus-visible,.btn-primary:focus-visible,.btn-secondary:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#241b33;color:#fff;font-size:13px;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:300}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Result panel (approval.html) ---------- */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.result-grid:empty{display:none}
+.result-tile{border:1px solid #eae1f7;background:#fcfaff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.tile-label{font-size:10px;font-weight:700;letter-spacing:.8px;color:#93899e}
+.tile-value{font-size:12px;color:var(--muted)}
+.status-badge{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
+.status-badge.approved,.status-badge.low{background:#e9f8ef;color:#238653}
+.status-badge.medium{background:#fff4df;color:#a76c11}
+.status-badge.rejected,.status-badge.high{background:#ffeded;color:#c03d46}
+.result-foot{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+.result-foot a{color:var(--purple);font-weight:600}
+.result-card>p.error-text{color:#c03d46}
+
+@media(max-width:560px){
+  .result-grid{grid-template-columns:1fr}
+  .modal-header,.modal-body,.modal-footer{padding-left:18px;padding-right:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.rate-note{font-size:10px;font-weight:600;color:#238653}

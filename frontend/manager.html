@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanLens | Manager Review</title>
+  <link rel="stylesheet" href="risk.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-icon">L</span><span>Loan<span class="accent">Lens</span></span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="risk.html">Risk Assessment</a>
+        <a href="applicant.html">Loan Approval</a>
+        <a href="manager.html" class="active">Manager</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+      <a href="#pending" class="nav-button">Pending Review</a>
+      <button class="mobile-menu" aria-label="Toggle navigation" id="mobileMenu">☰</button>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="page-heading">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> BANK MANAGER</div>
+      <h1>Manager <span>Review</span></h1>
+      <p id="welcomeText">Review applications the model has approved. Approving moves the applicant into active loans; rejecting removes the application.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="review" aria-selected="true">Review queue</button>
+      <button class="tab-btn" role="tab" data-tab="analysis" aria-selected="false">Model analysis</button>
+    </div>
+
+    <div id="tabReview">
+    <section class="stats-grid" aria-label="Review overview">
+      <article class="stat-card"><div class="stat-icon amber">◷</div><div><p>Awaiting review</p><strong id="statPending">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon green">✓</div><div><p>Approved by managers</p><strong id="statApproved">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon red">×</div><div><p>Rejected by managers</p><strong id="statRejected">0</strong></div></article>
+    </section>
+
+    <section class="applicants-section" id="pending">
+      <div class="section-top">
+        <div><h2>Pending applications</h2><p>Oldest first. Open the details, then approve or reject.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>APPLICANT</th><th>LOAN AMOUNT</th><th>TERM</th><th>MODEL EVALUATION</th><th class="actions-heading">DECISION</th></tr></thead>
+          <tbody id="pendingRows"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="pendingNote"></p>
+    </section>
+
+    <section class="applicants-section" id="history">
+      <div class="section-top">
+        <div><h2>Recent decisions</h2><p>The last 20 approvals and rejections.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>APPLICANT</th><th>LOAN AMOUNT</th><th>DECISION</th><th>DECIDED BY</th><th>WHEN</th><th>NOTE</th></tr></thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+    <div id="tabAnalysis" hidden>
+      <div id="analysisBody"><p class="empty-state">Loading analysis…</p></div>
+    </div>
+  </main>
+
+  <!-- Details drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
+    <div class="drawer-header"><div><span class="drawer-kicker">APPLICATION DETAILS</span><h2 id="drawerName">Applicant details</h2></div><button class="close-btn" id="closeDrawer" aria-label="Close details">×</button></div>
+    <p class="drawer-subtitle" id="drawerId"></p>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <!-- Approve / reject confirmation -->
+  <div class="modal-overlay" id="decisionOverlay" hidden>
+    <div class="modal modal-small" role="alertdialog" aria-modal="true" aria-labelledby="decisionTitle">
+      <div class="modal-body">
+        <h2 id="decisionTitle">Confirm decision</h2>
+        <p class="delete-text" id="decisionText"></p>
+        <label class="reason-field" id="reasonField" hidden>
+          Reason (optional)
+          <textarea id="reasonInput" rows="3" maxlength="255" placeholder="e.g. Income documents do not match"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <div class="modal-buttons">
+          <button type="button" class="action-btn details" id="cancelDecision">Cancel</button>
+          <button type="button" class="action-btn approve-solid" id="confirmDecision">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="fields.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>

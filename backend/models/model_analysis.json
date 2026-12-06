@@ -1,0 +1,501 @@
+{
+ "intro": "Two separate models answer two different questions. Stage 1 imitates HISTORICAL approve/reject decisions. Stage 2 estimates FUTURE repayment risk from real default outcomes. They were trained on different datasets and are chained only at prediction time.",
+ "stages": [
+  {
+   "title": "Stage 1 \u00b7 Loan approval",
+   "purpose": "Predicts whether the bank would have approved the application, learned from historical decisions.",
+   "labels": {
+    "fp": "False-approval gap",
+    "fn": "False-rejection gap"
+   },
+   "model": "Random Forest",
+   "threshold": 0.66,
+   "accuracy": 0.9983,
+   "auc": 1.0,
+   "costs": "false approval = 5, false rejection = 1",
+   "features": [
+    {
+     "name": "loan_amount",
+     "value": 0.2098
+    },
+    {
+     "name": "cibil_score",
+     "value": 0.2037
+    },
+    {
+     "name": "income_annum",
+     "value": 0.0919
+    },
+    {
+     "name": "self_employed",
+     "value": 0.0262
+    },
+    {
+     "name": "education",
+     "value": 0.0225
+    },
+    {
+     "name": "assets (all four)",
+     "value": 0.0
+    },
+    {
+     "name": "no_of_dependents",
+     "value": 0.0
+    }
+   ],
+   "strategies": [
+    {
+     "name": "Approve everyone",
+     "acc": 0.685,
+     "fp": 189,
+     "fn": 0,
+     "cost": 1.575
+    },
+    {
+     "name": "Reject everyone",
+     "acc": 0.315,
+     "fp": 0,
+     "fn": 411,
+     "cost": 0.685
+    },
+    {
+     "name": "Random Forest @ 0.50",
+     "acc": 0.99,
+     "fp": 6,
+     "fn": 0,
+     "cost": 0.05
+    },
+    {
+     "name": "Random Forest @ cost-optimal 0.66",
+     "acc": 0.9983,
+     "fp": 1,
+     "fn": 0,
+     "cost": 0.0083
+    }
+   ],
+   "curve": [
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.08,
+     255.0
+    ],
+    [
+     0.11,
+     220.0
+    ],
+    [
+     0.14,
+     190.0
+    ],
+    [
+     0.17,
+     175.0
+    ],
+    [
+     0.2,
+     155.0
+    ],
+    [
+     0.23,
+     135.0
+    ],
+    [
+     0.26,
+     125.0
+    ],
+    [
+     0.29,
+     120.0
+    ],
+    [
+     0.32,
+     100.0
+    ],
+    [
+     0.35,
+     95.0
+    ],
+    [
+     0.38,
+     80.0
+    ],
+    [
+     0.41,
+     65.0
+    ],
+    [
+     0.44,
+     55.0
+    ],
+    [
+     0.47,
+     35.0
+    ],
+    [
+     0.5,
+     30.0
+    ],
+    [
+     0.53,
+     15.0
+    ],
+    [
+     0.56,
+     15.0
+    ],
+    [
+     0.59,
+     11.0
+    ],
+    [
+     0.62,
+     6.0
+    ],
+    [
+     0.65,
+     6.0
+    ],
+    [
+     0.68,
+     1.0
+    ],
+    [
+     0.71,
+     3.0
+    ],
+    [
+     0.74,
+     3.0
+    ],
+    [
+     0.77,
+     4.0
+    ],
+    [
+     0.8,
+     7.0
+    ],
+    [
+     0.83,
+     9.0
+    ],
+    [
+     0.86,
+     18.0
+    ],
+    [
+     0.89,
+     42.0
+    ],
+    [
+     0.92,
+     67.0
+    ],
+    [
+     0.95,
+     140.0
+    ]
+   ],
+   "groups": [
+    {
+     "variable": "education",
+     "err_min": 0.002,
+     "err_max": 0.0039,
+     "gap_fp": 0.0065,
+     "gap_fn": 0.0014,
+     "sig": "no"
+    },
+    {
+     "variable": "self_employed",
+     "err_min": 0.0014,
+     "err_max": 0.0057,
+     "gap_fp": 0.0077,
+     "gap_fn": 0.0013,
+     "sig": "no"
+    },
+    {
+     "variable": "no_of_dependents",
+     "err_min": 0.0,
+     "err_max": 0.0048,
+     "gap_fp": 0.016,
+     "gap_fn": 0.003,
+     "sig": "no"
+    },
+    {
+     "variable": "income_band",
+     "err_min": 0.0,
+     "err_max": 0.0053,
+     "gap_fp": 0.0103,
+     "gap_fn": 0.0042,
+     "sig": "no"
+    }
+   ]
+  },
+  {
+   "title": "Stage 2 \u00b7 Repayment risk",
+   "purpose": "Predicts the chance the borrower defaults in future, learned from real repayment labels.",
+   "labels": {
+    "fp": "False-alarm gap",
+    "fn": "Missed-default gap"
+   },
+   "model": "Gradient Boosting",
+   "threshold": 0.39,
+   "accuracy": 0.7217,
+   "auc": 0.7887,
+   "costs": "missed default = 1.5, false alarm = 1",
+   "features": [
+    {
+     "name": "CreditScore",
+     "value": 0.1546
+    },
+    {
+     "name": "DTIRatio",
+     "value": 0.1082
+    },
+    {
+     "name": "EmploymentType",
+     "value": 0.0077
+    },
+    {
+     "name": "InterestRate",
+     "value": 0.0049
+    },
+    {
+     "name": "LoanAmount",
+     "value": 0.0038
+    },
+    {
+     "name": "Income",
+     "value": 0.0028
+    },
+    {
+     "name": "MonthsEmployed",
+     "value": 0.0018
+    }
+   ],
+   "strategies": [
+    {
+     "name": "Flag every loan as risky",
+     "acc": 0.57,
+     "fp": 258,
+     "fn": 0,
+     "cost": 0.43
+    },
+    {
+     "name": "Flag no loan",
+     "acc": 0.43,
+     "fp": 0,
+     "fn": 342,
+     "cost": 0.855
+    },
+    {
+     "name": "Gradient Boosting @ 0.50",
+     "acc": 0.7167,
+     "fp": 103,
+     "fn": 67,
+     "cost": 0.3392
+    },
+    {
+     "name": "Gradient Boosting @ cost-optimal 0.39",
+     "acc": 0.7217,
+     "fp": 127,
+     "fn": 40,
+     "cost": 0.3117
+    }
+   ],
+   "curve": [
+    [
+     0.05,
+     258.0
+    ],
+    [
+     0.08,
+     258.0
+    ],
+    [
+     0.11,
+     256.0
+    ],
+    [
+     0.14,
+     249.0
+    ],
+    [
+     0.17,
+     231.0
+    ],
+    [
+     0.2,
+     216.0
+    ],
+    [
+     0.23,
+     195.0
+    ],
+    [
+     0.26,
+     178.0
+    ],
+    [
+     0.29,
+     180.0
+    ],
+    [
+     0.32,
+     183.5
+    ],
+    [
+     0.35,
+     179.5
+    ],
+    [
+     0.38,
+     180.5
+    ],
+    [
+     0.41,
+     178.0
+    ],
+    [
+     0.44,
+     184.0
+    ],
+    [
+     0.47,
+     180.5
+    ],
+    [
+     0.5,
+     187.0
+    ],
+    [
+     0.53,
+     194.5
+    ],
+    [
+     0.56,
+     200.0
+    ],
+    [
+     0.59,
+     213.5
+    ],
+    [
+     0.62,
+     222.5
+    ],
+    [
+     0.65,
+     234.5
+    ],
+    [
+     0.68,
+     245.5
+    ],
+    [
+     0.71,
+     259.5
+    ],
+    [
+     0.74,
+     273.0
+    ],
+    [
+     0.77,
+     302.0
+    ],
+    [
+     0.8,
+     327.5
+    ],
+    [
+     0.83,
+     350.5
+    ],
+    [
+     0.86,
+     366.0
+    ],
+    [
+     0.89,
+     406.0
+    ],
+    [
+     0.92,
+     446.5
+    ],
+    [
+     0.95,
+     493.5
+    ]
+   ],
+   "groups": [
+    {
+     "variable": "Education",
+     "err_min": 0.2418,
+     "err_max": 0.308,
+     "gap_fp": 0.0752,
+     "gap_fn": 0.0508,
+     "sig": "no"
+    },
+    {
+     "variable": "EmploymentType",
+     "err_min": 0.2254,
+     "err_max": 0.283,
+     "gap_fp": 0.112,
+     "gap_fn": 0.0447,
+     "sig": "no"
+    },
+    {
+     "variable": "MaritalStatus",
+     "err_min": 0.2599,
+     "err_max": 0.2962,
+     "gap_fp": 0.0052,
+     "gap_fn": 0.0406,
+     "sig": "no"
+    },
+    {
+     "variable": "HasDependents",
+     "err_min": 0.268,
+     "err_max": 0.2839,
+     "gap_fp": 0.0196,
+     "gap_fn": 0.0163,
+     "sig": "no"
+    },
+    {
+     "variable": "HasCoSigner",
+     "err_min": 0.2739,
+     "err_max": 0.2797,
+     "gap_fp": 0.004,
+     "gap_fn": 0.0036,
+     "sig": "no"
+    },
+    {
+     "variable": "age_band",
+     "err_min": 0.2682,
+     "err_max": 0.2838,
+     "gap_fp": 0.0422,
+     "gap_fn": 0.0345,
+     "sig": "no"
+    },
+    {
+     "variable": "income_band",
+     "err_min": 0.2347,
+     "err_max": 0.2987,
+     "gap_fp": 0.0661,
+     "gap_fn": 0.0357,
+     "sig": "no"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Stage 1 accuracy is near-perfect because the approval labels follow a clear rule; its \"false approvals\" mean disagreement with historical decisions, not real losses.",
+  "Stage 2 is modest (about 72% accuracy): the repayment signal in this data is noisy. CreditScore and DTI ratio carry almost all of it.",
+  "The data has no time dimension, so \"future\" risk comes from the label definition and was not validated over time.",
+  "Cost values are assumptions. Error rates are out-of-fold over all rows; group tests are Bonferroni-corrected and small groups have low power."
+ ]
+}

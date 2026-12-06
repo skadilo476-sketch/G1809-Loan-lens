@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+cryptography
+joblib
+pandas
+scikit-learn==1.9.1

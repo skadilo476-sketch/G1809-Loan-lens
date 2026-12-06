@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanLens | Risk Assessment</title>
+  <link rel="stylesheet" href="risk.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-icon">L</span><span>Loan<span class="accent">Lens</span></span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="risk.html" class="active">Risk Assessment</a>
+        <a href="applicant.html">Loan Approval</a>
+        <a href="manager.html">Manager</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+      <a href="#applicants" class="nav-button">View Applicants</a>
+      <button class="mobile-menu" aria-label="Toggle navigation" id="mobileMenu">☰</button>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="page-heading">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LOAN INTELLIGENCE</div>
+      <h1>Risk <span>Assessment</span></h1>
+      <p>Review existing loan applicants and evaluate repayment risk with data-driven insights from the LoanLens assessment model.</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Applicant overview">
+      <article class="stat-card"><div class="stat-icon purple">▣</div><div><p>Total applicants</p><strong id="totalApplicants">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon green">✓</div><div><p>Analyzed</p><strong id="analyzedCount">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon amber">◷</div><div><p>Not yet analyzed</p><strong id="pendingCount">0</strong></div></article>
+    </section>
+
+    <section class="applicants-section" id="applicants">
+      <div class="section-top">
+        <div><h2>Loan Applicants</h2><p>Review a profile, run a risk assessment, or update and remove records.</p></div>
+        <div class="search-wrap"><span>⌕</span><input type="search" id="searchInput" placeholder="Search name or applicant ID"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>APPLICANT</th><th>LOAN AMOUNT</th><th>TERM</th><th>ASSESSMENT</th><th class="actions-heading">ACTIONS</th></tr></thead>
+          <tbody id="applicantRows"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="tableNote"></p>
+    </section>
+    <div id="emptyState" class="empty-state" hidden></div>
+  </main>
+
+  <!-- Details drawer (Read) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
+    <div class="drawer-header"><div><span class="drawer-kicker">APPLICANT PROFILE</span><h2 id="drawerName">Applicant details</h2></div><button class="close-btn" id="closeDrawer" aria-label="Close details">×</button></div>
+    <p class="drawer-subtitle" id="drawerId"></p>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <!-- Edit modal (Update) -->
+  <div class="modal-overlay" id="editOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-header">
+        <div><span class="drawer-kicker">EDIT APPLICANT</span><h2 id="editTitle">Update application</h2></div>
+        <button class="close-btn" id="closeEdit" type="button" aria-label="Close editor">×</button>
+      </div>
+      <form id="editForm">
+        <div class="modal-body" id="editFields"></div>
+        <div class="modal-footer">
+          <p class="modal-hint">Saving clears the existing risk result, so run the analysis again.</p>
+          <div class="modal-buttons">
+            <button type="button" class="action-btn details" id="cancelEdit">Cancel</button>
+            <button type="submit" class="action-btn analyze">Save changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation (Delete) -->
+  <div class="modal-overlay" id="deleteOverlay" hidden>
+    <div class="modal modal-small" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="modal-body">
+        <h2 id="deleteTitle">Close this loan?</h2>
+        <p class="delete-text" id="deleteText"></p>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <div class="modal-buttons">
+          <button type="button" class="action-btn details" id="cancelDelete">Keep loan</button>
+          <button type="button" class="action-btn danger-solid" id="confirmDelete">Close loan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="auth.js"></script>
+  <script src="fields.js"></script>
+  <script src="risk.js"></script>
+</body>
+</html>
